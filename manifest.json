@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "omelete-inteligente",
+  "title": "Omelete Inteligente",
+  "author": "Dom",
+  "authorClass": "8ªA",
+  "discipline": "Educação Digital",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["inteligência artificial", "dados", "clicker", "culinária", "lógica"],
+  "description": "Treine um robô cozinheiro separando ingredientes frescos (dados bons) de itens estragados ou cascas (dados ruins) ao longo de 5 receitas até preparar o Prato do Dia.",
+  "instructions": "Clique rápido nos ingredientes pedidos na bancada antes que desapareçam e evite clicar nos itens ruins para manter alta a precisão da Inteligência Artificial.",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
