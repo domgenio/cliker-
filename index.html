@@ -1,48 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omelete Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho do jogo com controles e placar -->
+    <header class="cabecalho">
+      <div class="titulo-grupo">
+        <span class="icone-robo" aria-hidden="true">🤖🍳</span>
         <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+          <h1>Omelete Inteligente</h1>
+          <p class="subtitulo">Treine o robô cozinheiro com dados bons</p>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="controles-topo">
+        <button type="button" id="btn-tema" class="btn-icone" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          🌓 Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel de informações da rodada -->
+    <section class="painel-status" aria-label="Status do treinamento">
+      <div class="cartao-status">
+        <span class="rotulo">Receita</span>
+        <strong id="texto-rodada">1 / 5</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Pontos</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Precisão da IA</span>
+        <strong id="texto-precisao">100%</strong>
+      </div>
+    </section>
+
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="tela ativa">
+      <div class="caixa-apresentacao">
+        <h2>Como treinar a IA na cozinha?</h2>
+        <p>Uma Inteligência Artificial aprende com exemplos. Se você der <strong>ingredientes bons</strong>, ela faz ótimas receitas. Se der <strong>dados ruins</strong> (como casca de ovo ou itens estragados), ela aprende errado!</p>
+        <ul class="lista-regras">
+          <li><strong>Clique rápido</strong> nos ingredientes pedidos antes que sumam da bancada.</li>
+          <li><strong>Evite os dados ruins</strong> para manter a precisão do robô alta.</li>
+          <li>Complete as <strong>5 receitas</strong> para liberar o grande <strong>Prato do Dia</strong>!</li>
+        </ul>
+        <button type="button" id="btn-iniciar" class="btn-principal">Começar Treinamento</button>
+      </div>
+    </section>
+
+    <!-- Tela do Jogo (Bancada da Cozinha) -->
+    <section id="tela-jogo" class="tela" hidden>
+      <div class="barra-receita">
+        <div class="info-receita">
+          <span class="etiqueta-fase" id="nome-receita">Receita 1: Ovo Mexido Simples</span>
+          <p id="instrucao-receita">Clique nos ovos frescos e no sal!</p>
+        </div>
+        <div class="progresso-grupo">
+          <span id="texto-progresso">0 / 6 dados bons</span>
+          <div class="barra-fundo" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progresso-container">
+            <div class="barra-preenchimento" id="barra-progresso"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área onde os ingredientes aparecem para clicar -->
+      <div class="bancada-cozinha" id="bancada" aria-label="Bancada de ingredientes clicáveis">
+        <!-- Os botões de ingredientes serão criados aqui pelo JavaScript -->
+      </div>
+
+      <!-- Mensagem educativa curta a cada acerto ou erro -->
+      <div class="caixa-feedback" id="feedback-box" role="status" aria-live="polite">
+        Clique nos ingredientes certos que aparecerem na bancada!
+      </div>
+    </section>
+
+    <!-- Tela Final (Prato do Dia concluído) -->
+    <section id="tela-fim" class="tela" hidden>
+      <div class="caixa-resultado">
+        <div class="trofeu-prato" aria-hidden="true">🍽️🏆</div>
+        <h2 id="titulo-final">Prato do Dia Concluído!</h2>
+        <p id="mensagem-final">Você treinou o robô cozinheiro com sucesso!</p>
+
+        <div class="resumo-final">
+          <div class="item-resumo">
+            <span>Pontuação Final</span>
+            <strong id="final-pontos">0</strong>
+          </div>
+          <div class="item-resumo">
+            <span>Precisão da IA</span>
+            <strong id="final-precisao">100%</strong>
+          </div>
+          <div class="item-resumo">
+            <span>Tempo Total</span>
+            <strong id="final-tempo">0s</strong>
+          </div>
+        </div>
+
+        <p class="licao-ia">
+          <strong>O que aprendemos:</strong> Na vida real, uma IA só funciona bem quando recebe dados limpos, verdadeiros e organizados!
+        </p>
+
+        <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
